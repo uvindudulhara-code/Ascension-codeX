@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Ascension CodeX personal financial followup">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ascension CodeX — Financial Followup</title>
+<style>
+:root{--bg:#080d18;--surface:#101a2a;--surface2:#142238;--line:#22334c;--text:#edf4ff;--muted:#8fa2bc;--blue:#4b9cff;--cyan:#53d7e8;--green:#45d6a0;--red:#ff7185;--amber:#ffc56b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#16345b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}header{max-width:1120px;margin:auto;padding:20px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:1.4px;font-size:18px}.brand em{font-style:normal;color:var(--cyan)}.sub{color:var(--muted);font-size:10px;letter-spacing:1.8px;margin-top:3px}.status{border:1px solid #245a51;background:#102e2c;color:var(--green);border-radius:30px;padding:7px 10px;font-size:10px;letter-spacing:.8px}
+main{max-width:1120px;margin:auto;padding:8px 20px 110px}.topline{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:15px 0 18px}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:700}h1{font-size:25px;margin:5px 0 0;letter-spacing:-.6px}h2{font-size:16px;margin:24px 0 12px}h3{font-size:14px;margin:0 0 12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.money{font-variant-numeric:tabular-nums;letter-spacing:-.4px}.hero{background:linear-gradient(125deg,#14345b,#10223b 62%,#12233a);border:1px solid #28517a;border-radius:22px;padding:21px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #4b9cff30;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 25px #4b9cff0b,0 0 0 50px #4b9cff08}.hero-main{font-size:34px;font-weight:850;margin:9px 0 5px}.hero-row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}.progress{height:8px;border-radius:20px;background:#263b56;overflow:hidden;margin:17px 0 9px}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{background:linear-gradient(160deg,#111d30,#0f1929);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.metric-label{font-size:10px;color:var(--muted);letter-spacing:1.1px;font-weight:700}.metric-value{font-size:21px;font-weight:800;margin-top:9px;overflow-wrap:anywhere}.good{color:var(--green)}.bad{color:var(--red)}.blue{color:var(--cyan)}.amber{color:var(--amber)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:25px}.section-head h2{margin:0 0 12px}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:750}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#192a41;border:1px solid #2a405e;color:#dceaff}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.btn.danger{background:#4b202d;color:#ffdce2}.btn.small{padding:8px 10px;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.list-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}.tx-title{font-weight:700}.tx-meta{font-size:11px;color:var(--muted);margin-top:4px}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#192b43;color:#a9c9ef;white-space:nowrap}.barline{display:grid;grid-template-columns:105px 1fr 88px;align-items:center;gap:9px;margin:12px 0;font-size:11px}.bar{height:7px;border-radius:10px;background:#26384f;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan))}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0b1321ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px max(8px,env(safe-area-inset-bottom))}.tabs-inner{width:min(720px,100%);display:grid;grid-template-columns:repeat(5,1fr)}.tab{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 2px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:var(--cyan)}.field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0a1321;border:1px solid #2a3b55;color:var(--text);border-radius:10px;padding:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.notice{padding:12px 14px;border-radius:12px;background:#142a40;border:1px solid #244a6d;color:#b9d9f8;font-size:12px;line-height:1.5}.warn{background:#342719;border-color:#654a28;color:#ffdda4}.empty{padding:25px;text-align:center;color:var(--muted)}.chart-empty{color:var(--muted);font-size:12px;padding:16px 0}.footer{color:var(--muted);text-align:center;font-size:10px;margin:25px 0}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#101b2c;border:1px solid #2b4260;border-radius:22px;padding:18px;box-shadow:0 20px 80px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:var(--muted);font-size:23px}.kpi{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.kpi:last-child{border:0}
+@media(max-width:700px){main{padding:6px 14px 105px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-main{font-size:29px}header{padding:17px 14px 9px}.form-grid{grid-template-columns:1fr}.barline{grid-template-columns:83px 1fr 72px}.topline{margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">ASCENSION <em>CODEX</em></div><div class="sub">FINANCIAL FOLLOWUP SYSTEM</div></div><div class="status">● LOCAL LEDGER</div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="tabs"><div class="tabs-inner">
+<button class="tab active" data-tab="home"><span>⌂</span>Overview</button>
+<button class="tab" data-tab="transactions"><span>↕</span>Activity</button>
+<button class="tab" data-tab="accounts"><span>▣</span>Money</button>
+<button class="tab" data-tab="insights"><span>◈</span>Insights</button>
+<button class="tab" data-tab="settings"><span>⚙</span>Control</button>
+</div></nav>
+<div id="modal-root"></div>
+<script>
+(()=>{
+"use strict";
+const STORAGE="ascension-codex-ledger-v1";
+const DAY_MS=86400000;
+const isoLocal=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+const dateLocal=()=>isoLocal().slice(0,10);
+const defaultData={
+ version:1,
+ settings:{dailyFund:0,fuelFund:0,startDate:dateLocal(),salaryDate:dateLocal(),currency:"LKR",savingsCarryForward:true},
+ accounts:[
+  {id:"pocket",name:"Pocket cash",type:"cash",balance:0,reconciled:false},
+  {id:"card",name:"Card / source account",type:"card",balance:null,reconciled:false}
+ ],
+ transactions:[],
+ categories:["Food & drinks","Personal","Transport","Mobile & bills","Subscriptions","Nutrition","Fitness & wellbeing","Other"],
+ debts:[],savings:[],closedDays:[]
+};
+let data=load();
+let activeTab="home";
+const app=document.getElementById("app");
+const modalRoot=document.getElementById("modal-root");
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE));return x&&x.settings&&Array.isArray(x.transactions)?x:clone(defaultData)}catch{return clone(defaultData)}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(data));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function num(n){return Number(n||0)}
+function fmt(n){return "LKR "+num(n).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dateKey(s){return String(s).slice(0,10)}
+function parseDay(s){return new Date(s+"T12:00:00")}
+function daysInclusive(a,b){return Math.max(1,Math.round((parseDay(b)-parseDay(a))/DAY_MS)+1)}
+function daysUntilSalary(){return Math.max(0,Math.round((parseDay(data.settings.salaryDate)-parseDay(dateLocal()))/DAY_MS))}
+function dailyAllocation(){return num(data.settings.dailyFund)/daysInclusive(data.settings.startDate,data.settings.salaryDate)}
+function expenses(budget,day=null){return data.transactions.filter(t=>t.type==="expense"&&t.budget===budget&&(!day||dateKey(t.date)===day)).reduce((s,t)=>s+num(t.amount),0)}
+function totalDailySpent(){return expenses("daily")}
+function fuelSpent(){return expenses("fuel")}
+function dailySpent(day=dateLocal()){return expenses("daily",day)}
+function moneyBalance(){return data.accounts.filter(a=>a.reconciled&&a.balance!==null).reduce((s,a)=>s+num(a.balance),0)}
+function accountName(id){return data.accounts.find(a=>a.id===id)?.name||"Unspecified account"}
+function stamp(s){const d=new Date(s);return isNaN(d)?s:d.toLocaleString("en-LK",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function remainingDaysInPeriod(){return Math.max(0,daysInclusive(dateLocal(),data.settings.salaryDate))}
+function dailyFundRemaining(){return num(data.settings.dailyFund)-totalDailySpent()}
+function fuelRemaining(){return num(data.settings.fuelFund)-fuelSpent()}
+function pct(a,b){return b>0?Math.max(0,Math.min(100,a/b*100)):0}
+function txAmount(t){return (t.type==="expense"?"−":t.type==="income"?"+":"↔")+fmt(t.amount)}
+function showTab(tab){activeTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));render()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function panelMetric(label,value,cls=""){return `<div class="panel"><div class="metric-label">${label}</div><div class="metric-value money ${cls}">${value}</div></div>`}
+function transactionRows(list){if(!list.length)return `<div class="empty">No transactions found.</div>`;return list.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<div class="list-row"><div style="min-width:0"><div class="tx-title">${esc(t.note||t.category)}</div><div class="tx-meta">${stamp(t.date)} · ${esc(t.category)} · ${esc(accountName(t.accountId))}</div></div><div style="text-align:right;white-space:nowrap"><b class="${t.type==="expense"?"bad":t.type==="income"?"good":"blue"} money">${txAmount(t)}</b><div class="tx-meta">${t.budget==="fuel"?"Fuel fund":t.budget==="daily"?"Daily fund":"Transfer"}</div></div></div>`).join("")}
+function render(){if(activeTab==="home")renderHome();if(activeTab==="transactions")renderTransactions();if(activeTab==="accounts")renderAccounts();if(activeTab==="insights")renderInsights();if(activeTab==="settings")renderSettings()}
+function renderHome(){
+ const today=dateLocal(),limit=dailyAllocation(),spent=dailySpent(today),left=limit-spent,days=remainingDaysInPeriod();
+ const periodLeft=dailyFundRemaining();
+ app.innerHTML=`<div class="topline"><div><div class="eyebrow">PERSONAL FINANCIAL COMMAND</div><h1>Good ${new Date().getHours()<12?"morning":new Date().getHours()<18?"afternoon":"evening"}.</h1><div class="muted">${new Date().toLocaleDateString("en-LK",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div></div><button class="btn" id="quick-add">＋ Add transaction</button></div>
+ <section class="hero"><div class="hero-row"><div><div class="eyebrow">DAILY-EXPENSE FUND · REMAINING</div><div class="hero-main money">${fmt(periodLeft)}</div><div class="muted">of ${fmt(data.settings.dailyFund)} total allocation</div></div><span class="pill">${days} days to salary</span></div><div class="progress"><span style="width:${pct(totalDailySpent(),data.settings.dailyFund)}%"></span></div><div class="hero-row tiny"><span>Spent ${fmt(totalDailySpent())}</span><span>${pct(totalDailySpent(),data.settings.dailyFund).toFixed(1)}% used</span></div></section>
+ <div class="section-head"><h2>Today's position</h2><span class="pill">${data.closedDays.includes(today)?"Day closed":"Day open"}</span></div>
+ <div class="grid">${panelMetric("DAILY ALLOCATION",fmt(limit))}${panelMetric("DAILY SPENT",fmt(spent),"bad")}${panelMetric("DAILY REMAINING",fmt(left),left>=0?"good":"bad")}${panelMetric("FUEL FUND LEFT",fmt(fuelRemaining()),"blue")}</div>
+ <div class="section-head"><h2>Money accounts</h2><button class="btn ghost small" id="go-accounts">Manage</button></div>
+ <div class="panel">${data.accounts.map(a=>`<div class="list-row"><div><b>${esc(a.name)}</b><div class="tx-meta">${esc(a.type)} · ${a.reconciled?"Balance reconciled":"Balance needs reconciliation"}</div></div><b class="money ${a.reconciled?"":"amber"}">${a.reconciled?fmt(a.balance):"Not confirmed"}</b></div>`).join("")}<div class="list-row"><b>Confirmed account total</b><b class="money good">${fmt(moneyBalance())}</b></div></div>
+ <div class="section-head"><h2>Recent activity</h2><button class="btn ghost small" id="go-history">View all</button></div><div class="panel">${transactionRows(data.transactions.slice(-5))}</div>
+ <div class="notice" style="margin-top:13px"><b>Daily savings:</b> Today's unspent allowance is ${fmt(Math.max(0,left))}. It is provisional until the day is closed. The overall fund balance is tracked separately.</div>
+ <div class="footer">ASCENSION CODEX · YOUR MONEY, CLEARLY ACCOUNTED FOR</div>`;
+ document.getElementById("quick-add").onclick=()=>openTransaction();
+ document.getElementById("go-accounts").onclick=()=>showTab("accounts");
+ document.getElementById("go-history").onclick=()=>showTab("transactions");
+}
+function renderTransactions(){
+ app.innerHTML=`<div class="topline"><div><div class="eyebrow">LEDGER</div><h1>Activity history</h1><div class="muted">Recorded transactions, including backdated entries.</div></div><button class="btn" id="add-tx">＋ Add</button></div><div class="panel"><div class="field"><label>Search transactions</label><input id="search-tx" placeholder="Search description or category"></div><div id="tx-list">${transactionRows(data.transactions)}</div></div>`;
+ document.getElementById("add-tx").onclick=()=>openTransaction();
+ document.getElementById("search-tx").oninput=e=>{const q=e.target.value.toLowerCase();document.getElementById("tx-list").innerHTML=transactionRows(data.transactions.filter(t=>(t.note+" "+t.category).toLowerCase().includes(q)))};
+}
+function renderAccounts(){
+ app.innerHTML=`<div class="topline"><div><div class="eyebrow">CASH FLOW</div><h1>Money accounts</h1><div class="muted">Transfers are not counted as spending.</div></div><button class="btn" id="add-account">＋ Account</button></div>
+ <div class="panel">${data.accounts.map(a=>`<div class="list-row"><div><b>${esc(a.name)}</b><div class="tx-meta">${esc(a.type)} · ${a.reconciled?"Reconciled":"Opening balance unconfirmed"}</div></div><div style="text-align:right"><b class="money ${a.reconciled?"":"amber"}">${a.reconciled?fmt(a.balance):"Not confirmed"}</b><div style="margin-top:6px"><button class="btn ghost small" data-reconcile="${a.id}">Set balance</button></div></div></div>`).join("")}<div class="list-row"><b>Confirmed total</b><b class="money good">${fmt(moneyBalance())}</b></div></div>
+ <div class="actions" style="margin-top:12px"><button class="btn secondary" id="transfer">Transfer money</button></div>
+ <h2>Separate budget reserves</h2><div class="grid two">${panelMetric("DAILY FUND REMAINING",fmt(dailyFundRemaining()),"good")}${panelMetric("FUEL FUND REMAINING",fmt(fuelRemaining()),"blue")}</div>
+ <div class="notice" style="margin-top:13px">A debit card may be linked to a bank account. This version keeps balances separate and flags unconfirmed balances instead of inventing an amount.</div>`;
+ document.getElementById("add-account").onclick=()=>openAccount();
+ document.getElementById("transfer").onclick=()=>openTransfer();
+ document.querySelectorAll("[data-reconcile]").forEach(b=>b.onclick=()=>reconcileAccount(b.dataset.reconcile));
+}
+function renderInsights(){
+ const groups={};data.transactions.filter(t=>t.type==="expense").forEach(t=>groups[t.category]=(groups[t.category]||0)+num(t.amount));
+ const max=Math.max(1,...Object.values(groups));
+ const avg=dailyFundRemaining()/Math.max(1,remainingDaysInPeriod());
+ app.innerHTML=`<div class="topline"><div><div class="eyebrow">ANALYTICS</div><h1>Financial insights</h1><div class="muted">A quick view of spending and budget runway.</div></div></div>
+ <div class="grid two">${panelMetric("DAILY FUND SPENT",fmt(totalDailySpent()),"bad")}${panelMetric("FUEL SPENT",fmt(fuelSpent()),"blue")}${panelMetric("FUND REMAINING",fmt(dailyFundRemaining()),"good")}${panelMetric("AVG. DAILY RUNWAY",fmt(avg),"good")}</div>
+ <h2>Spending by category</h2><div class="panel">${Object.entries(groups).length?Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barline"><span>${esc(k)}</span><div class="bar"><span style="width:${pct(v,max)}%"></span></div><b class="money">${fmt(v)}</b></div>`).join(""):`<div class="empty">No spending data yet.</div>`}</div>
+ <h2>Budget period</h2><div class="panel"><div class="kpi"><span class="muted">Start date</span><b>${esc(data.settings.startDate)}</b></div><div class="kpi"><span class="muted">Salary date</span><b>${esc(data.settings.salaryDate)}</b></div><div class="kpi"><span class="muted">Inclusive period</span><b>${daysInclusive(data.settings.startDate,data.settings.salaryDate)} days</b></div><div class="kpi"><span class="muted">Original daily average</span><b>${fmt(dailyAllocation())}</b></div><div class="kpi"><span class="muted">Remaining average runway</span><b class="good">${fmt(avg)}</b></div></div>
+ <h2>Financial assistant</h2><div class="panel"><p class="muted">Offline insights based on your ledger. No external AI service or API key is required.</p><button class="btn" id="analyze">Analyse my budget</button><div id="analysis" class="muted" style="line-height:1.7;margin-top:12px"></div></div>`;
+ document.getElementById("analyze").onclick=()=>{const d=dateLocal(),left=dailyAllocation()-dailySpent(d);document.getElementById("analysis").innerHTML=`<b class="good">Budget check</b><br>Daily allocation: ${fmt(dailyAllocation())}<br>Today's recorded spending: ${fmt(dailySpent(d))}<br>Today's remaining allowance: ${fmt(left)}<br>Daily fund remaining overall: ${fmt(dailyFundRemaining())}<br>Fuel reserve remaining: ${fmt(fuelRemaining())}<br><br>Keep fuel separate from daily spending. Record transfers as internal movements, not expenses. Reconcile unconfirmed account balances before relying on the account-total figure.`};
+}
+function renderSettings(){
+ app.innerHTML=`<div class="topline"><div><div class="eyebrow">CONFIGURATION</div><h1>Control centre</h1><div class="muted">Manage budgets, dates and your data.</div></div></div>
+ <div class="panel"><h3>Budget settings</h3><div class="form-grid"><div class="field"><label>Daily-expense fund (LKR)</label><input id="daily-fund" type="number" min="0" value="${data.settings.dailyFund}"></div><div class="field"><label>Separate fuel fund (LKR)</label><input id="fuel-fund" type="number" min="0" value="${data.settings.fuelFund}"></div><div class="field"><label>Budget start date</label><input id="start-date" type="date" value="${data.settings.startDate}"></div><div class="field"><label>Next salary date</label><input id="salary-date" type="date" value="${data.settings.salaryDate}"></div></div><button class="btn" id="save-settings">Save settings</button></div>
+ <div class="panel" style="margin-top:12px"><h3>Data safety</h3><p class="muted">Your ledger is stored on this device/browser. Export a backup regularly. Clearing browser data can erase the ledger.</p><div class="actions"><button class="btn" id="export">Export backup</button><button class="btn secondary" id="import">Import backup</button><input type="file" id="backup-file" accept="application/json,.json" class="hidden"></div></div>
+ <div class="panel" style="margin-top:12px"><h3>Current ledger details</h3><div class="kpi"><span class="muted">Transactions</span><b>${data.transactions.length}</b></div><div class="kpi"><span class="muted">Accounts</span><b>${data.accounts.length}</b></div><div class="kpi"><span class="muted">Daily spending recorded</span><b>${fmt(totalDailySpent())}</b></div><div class="kpi"><span class="muted">Fuel spending recorded</span><b>${fmt(fuelSpent())}</b></div></div>
+ <div class="notice warn" style="margin-top:12px"><b>Privacy and security:</b> This offline first version has no cloud account or secure multi-user owner console. Do not treat a local PIN as strong security. Use device security and encrypted backups for sensitive records.</div>
+ <div class="footer">ASCENSION CODEX · VERSION 1.0 · LOCAL-FIRST</div>`;
+ document.getElementById("save-settings").onclick=()=>{const daily=Number(document.getElementById("daily-fund").value),fuel=Number(document.getElementById("fuel-fund").value),start=document.getElementById("start-date").value,salary=document.getElementById("salary-date").value;if(daily<0||fuel<0||!start||!salary||salary<start)return alert("Please check the budget amounts and dates.");data.settings.dailyFund=daily;data.settings.fuelFund=fuel;data.settings.startDate=start;data.settings.salaryDate=salary;save();render();alert("Budget settings saved.")};
+ document.getElementById("export").onclick=exportBackup;
+ document.getElementById("import").onclick=()=>document.getElementById("backup-file").click();
+ document.getElementById("backup-file").onchange=importBackup;
+}
+function openModal(title,body,submitText,handler){
+ modalRoot.innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal"><div class="modal-head"><h2 style="margin:0">${title}</h2><button class="close" id="modal-close" aria-label="Close">×</button></div>${body}<div class="actions" style="margin-top:16px"><button class="btn" id="modal-submit">${submitText}</button><button class="btn secondary" id="modal-cancel">Cancel</button></div></div></div>`;
+ document.getElementById("modal-close").onclick=closeModal;document.getElementById("modal-cancel").onclick=closeModal;document.getElementById("backdrop").onclick=e=>{if(e.target.id==="backdrop")closeModal()};document.getElementById("modal-submit").onclick=handler;
+}
+function closeModal(){modalRoot.innerHTML=""}
+function openTransaction(){
+ const cats=data.categories.concat(["Fuel"]);
+ const accountOptions=data.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");
+ openModal("Record transaction",`<div class="field"><label>Transaction type</label><select id="f-type"><option value="expense">Expense</option><option value="income">Income / top-up</option></select></div>
+ <div class="field"><label>Amount (LKR)</label><input id="f-amount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+ <div class="form-grid"><div class="field"><label>Category</label><select id="f-category">${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div><div class="field"><label>Payment account</label><select id="f-account">${accountOptions}</select></div></div>
+ <div class="field"><label>Date and time (Sri Lanka local time)</label><input id="f-date" type="datetime-local" value="${isoLocal()}"></div>
+ <div class="field"><label>Description</label><input id="f-note" placeholder="What was this transaction for?"></div>
+ <div class="tiny">Fuel is charged to its separate fuel allocation. Backdated entries are supported.</div>`,"Save transaction",()=>{
+ const amount=Number(document.getElementById("f-amount").value),type=document.getElementById("f-type").value,category=document.getElementById("f-category").value,accountId=document.getElementById("f-account").value,date=document.getElementById("f-date").value,note=document.getElementById("f-note").value.trim();
+ if(!(amount>0)||!date)return alert("Enter a valid amount and date.");
+ const budget=category==="Fuel"?"fuel":"daily";
+ if(type==="expense"&&budget==="daily"&&amount>dailyFundRemaining())return alert("This exceeds the remaining daily-expense fund.");
+ if(type==="expense"&&budget==="fuel"&&amount>fuelRemaining())return alert("This exceeds the remaining fuel fund.");
+ const a=data.accounts.find(x=>x.id===accountId);
+ if(type==="expense"&&a.reconciled&&num(a.balance)<amount)return alert("Insufficient reconciled account balance.");
+ if(a.reconciled){a.balance+=type==="income"?amount:type==="expense"?-amount:0}
+ data.transactions.push({id:crypto.randomUUID(),date,type,category,amount,accountId,note:note||category,budget});
+ save();closeModal();render();
+ });
+}
+function openAccount(){
+ openModal("Add money account",`<div class="field"><label>Account name</label><input id="a-name" placeholder="e.g. Main bank account"></div><div class="form-grid"><div class="field"><label>Account type</label><select id="a-type"><option>cash</option><option>bank</option><option>card</option><option>other</option></select></div><div class="field"><label>Opening balance (LKR)</label><input id="a-balance" type="number" min="0" step=".01" placeholder="Leave blank if unknown"></div></div>`,"Add account",()=>{const name=document.getElementById("a-name").value.trim(),v=document.getElementById("a-balance").value;if(!name)return alert("Enter an account name.");data.accounts.push({id:crypto.randomUUID(),name,type:document.getElementById("a-type").value,balance:v===""?null:Number(v),reconciled:v!==""&&Number(v)>=0});save();closeModal();render()});
+}
+function reconcileAccount(id){
+ const a=data.accounts.find(x=>x.id===id);if(!a)return;const value=prompt("Enter the confirmed current balance for "+a.name+" (LKR):",a.balance??"");if(value===null)return;const n=Number(value);if(!Number.isFinite(n)||n<0)return alert("Enter a valid non-negative balance.");a.balance=n;a.reconciled=true;save();render();
+}
+function openTransfer(){
+ const options=data.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");
+ openModal("Transfer between accounts",`<div class="field"><label>From account</label><select id="tr-from">${options}</select></div><div class="field"><label>To account</label><select id="tr-to">${options}</select></div><div class="field"><label>Amount (LKR)</label><input id="tr-amount" type="number" min="0.01" step=".01"></div><div class="field"><label>Date and time</label><input id="tr-date" type="datetime-local" value="${isoLocal()}"></div><div class="notice">A transfer moves money between accounts. It does not reduce your expense budget or count as spending.</div>`,"Confirm transfer",()=>{const from=document.getElementById("tr-from").value,to=document.getElementById("tr-to").value,amount=Number(document.getElementById("tr-amount").value),date=document.getElementById("tr-date").value;if(from===to||!(amount>0)||!date)return alert("Choose different accounts and enter a valid amount.");const a=data.accounts.find(x=>x.id===from),b=data.accounts.find(x=>x.id===to);if(a.reconciled&&a.balance<amount)return alert("Insufficient source account balance.");if(a.reconciled)a.balance-=amount;if(b.reconciled)b.balance+=amount;data.transactions.push({id:crypto.randomUUID(),date,type:"transfer",category:"Transfer",amount,accountId:from,toAccountId:to,note:"Transfer: "+a.name+" to "+b.name,budget:"none"});save();closeModal();render()});
+}
+function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ascension-codex-backup-"+dateLocal()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importBackup(e){const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.settings||!Array.isArray(x.transactions)||!Array.isArray(x.accounts))throw Error("Invalid backup");if(!confirm("Replace the current ledger with this backup?"))return;data=x;save();render();alert("Backup restored.")}catch(err){alert("Could not restore: "+err.message)}};r.readAsText(file)}
+save();render();
+if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+})();
+</script>
+</body>
+</html>
