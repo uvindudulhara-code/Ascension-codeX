@@ -16,3 +16,6 @@ Upload the files in this folder to a GitHub repository and enable GitHub Pages, 
 
 ## Privacy and security
 This package starts with an empty ledger and zeroed account balances. Your transactions are stored in the browser on the device where you use the app. This prototype does not provide cloud sync, encrypted database storage, server-side authentication, a secure owner console, or cloud AI. Do not store passwords or other sensitive credentials in it. Protect your device and exported backups.
+
+## Activity management
+Each recorded activity can be edited or deleted from the Activity history. Changes recalculate budget totals and adjust reconciled account balances. For transfers, delete and re-enter if the from/to accounts need changing.
