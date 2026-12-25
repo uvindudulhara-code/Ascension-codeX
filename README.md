@@ -1,21 +1,30 @@
-# Ascension CodeX — Financial Followup
+# Ascension CodeX PRIME — Core Engine 0.1
 
-A mobile-friendly, installable, offline-first personal finance tracker.
+A mobile-first, dark-mode personal finance PWA foundation.
 
-## Deploy
-Upload the files in this folder to a GitHub repository and enable GitHub Pages, or use another HTTPS static host. Open the published HTTPS address in Safari on iPhone and choose Share → Add to Home Screen.
+## Included in this milestone
+- Multiple cash/bank accounts with opening balances.
+- Income, expenses and internal transfers.
+- Funded envelopes and virtual budgets.
+- Funded envelope allocations and spend validation.
+- Monthly income/expense/net cash-flow summary.
+- Lending records and outstanding lent balance.
+- Search/filter transaction ledger.
+- JSON backup and restore.
+- Local-first storage and basic offline caching.
 
-## Included
-- Daily and total budget tracking, with a separate fuel budget.
-- Backdated expense and income entries.
-- Cash/account management and internal transfers.
-- Searchable transaction history.
-- Spending category insights and budget runway.
-- JSON backup export/import.
-- Local-first storage and offline app shell.
+## Important limitations
+This milestone is **local-device only**. It does not yet provide secure sign-in, cloud database, cross-device sync, bank API connections, bank statement import, transaction editing/deletion, loan repayment entry, savings/fixed deposits, assets, or full audit-history screens. Do not treat this as a secure cloud finance system yet.
 
-## Privacy and security
-This package starts with an empty ledger and zeroed account balances. Your transactions are stored in the browser on the device where you use the app. This prototype does not provide cloud sync, encrypted database storage, server-side authentication, a secure owner console, or cloud AI. Do not store passwords or other sensitive credentials in it. Protect your device and exported backups.
+Data is stored in browser localStorage. Export backups regularly. Clearing browser website data can erase local records. The app starts with a blank dataset; no personal financial information is embedded.
 
-## Activity management
-Each recorded activity can be edited or deleted from the Activity history. Changes recalculate budget totals and adjust reconciled account balances. For transfers, delete and re-enter if the from/to accounts need changing.
+## Publish
+Upload the contents of this folder to the repository branch `prime-foundation` under a folder named `prime/`. GitHub Pages must be configured to serve the `prime/` folder, or use a separate deployment configuration. Never commit secrets or actual financial records.
+
+## Accounting rules
+- Transfers change account balances but are not income or expenses.
+- Funded envelope allocations change the envelope reserve, not spending.
+- Expenses reduce the selected payment account once.
+- Expenses linked to a funded envelope also reduce that envelope reserve once.
+- Virtual budgets track limits and expenses without reserving cash.
+- Debit cards are payment methods, not separate asset accounts.

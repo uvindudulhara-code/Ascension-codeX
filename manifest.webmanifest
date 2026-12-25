@@ -1,19 +1,10 @@
 {
-  "name": "Ascension CodeX - Financial Followup",
-  "short_name": "Ascension CodeX",
-  "description": "Personal financial control and expense tracking",
-  "start_url": "./index.html",
-  "scope": "./",
+  "name": "Ascension CodeX PRIME",
+  "short_name": "Ascension PRIME",
+  "start_url": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#080d18",
   "theme_color": "#080d18",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "description": "Personal finance command centre",
+  "icons": []
 }
