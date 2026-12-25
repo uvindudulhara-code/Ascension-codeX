@@ -1,1 +1,17 @@
-
+const KEY = "ascension-codex-prime-v01";
+const emptyState = () => ({version:1,currency:"LKR",accounts:[],transactions:[],budgets:[],debts:[],audit:[]});
+export function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return emptyState();const data=JSON.parse(raw);return {...emptyState(),...data};}catch{return emptyState();}}
+export function saveState(state){localStorage.setItem(KEY,JSON.stringify(state));}
+export function exportState(state){const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`ascension-primе-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);}
+export function audit(state,action,detail){state.audit.unshift({id:crypto.randomUUID(),action,detail,at:new Date().toISOString()});state.audit=state.audit.slice(0,500);}
+export function money(n){return new Intl.NumberFormat("en-LK",{style:"currency",currency:"LKR",maximumFractionDigits:2}).format(Number(n)||0);}
+export function monthKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;}
+export function accountBalance(state,id){const a=state.accounts.find(x=>x.id===id);if(!a)return 0;let total=Number(a.openingBalance)||0;for(const t of state.transactions){if(t.type==="income"&&t.accountId===id)total+=t.amount;if(t.type==="expense"&&t.accountId===id)total-=t.amount;if(t.type==="transfer"){if(t.fromAccountId===id)total-=t.amount;if(t.toAccountId===id)total+=t.amount;}}return total;}
+export function budgetSpent(state,b){return state.transactions.filter(t=>t.type==="expense"&&t.budgetId===b.id&&t.date.startsWith(monthKey())).reduce((s,t)=>s+t.amount,0);}
+export function addTransaction(state,t){if(t.amount<=0)throw Error("Enter an amount greater than zero.");if(t.type==="expense"&&!state.accounts.some(a=>a.id===t.accountId))throw Error("Choose a valid payment account.");if(t.type==="income"&&!state.accounts.some(a=>a.id===t.accountId))throw Error("Choose a valid receiving account.");if(t.type==="transfer"&&(!state.accounts.some(a=>a.id===t.fromAccountId)||!state.accounts.some(a=>a.id===t.toAccountId)||t.fromAccountId===t.toAccountId))throw Error("Choose two different valid accounts.");if(t.type==="expense"){const b=state.budgets.find(x=>x.id===t.budgetId);if(b?.kind==="funded"&&b.fundedBalance<t.amount)throw Error("Insufficient funded envelope balance. Allocate funds before spending.");}
+ const record={id:crypto.randomUUID(),...t,amount:Number(t.amount)};state.transactions.unshift(record);
+ if(t.type==="expense"){const b=state.budgets.find(x=>x.id===t.budgetId);if(b?.kind==="funded")b.fundedBalance=round(b.fundedBalance-record.amount);}
+ audit(state,"TRANSACTION_ADDED",`${t.type}: ${t.description} · ${record.amount}`);return record;}
+export function allocateBudget(state,id,amount){const b=state.budgets.find(x=>x.id===id);if(!b||b.kind!=="funded")throw Error("Only funded envelopes can receive allocations.");amount=Number(amount);if(amount<=0)throw Error("Allocation must be greater than zero.");b.fundedBalance=round(b.fundedBalance+amount);audit(state,"BUDGET_ALLOCATED",`${b.name}: ${amount}`);}
+export function round(n){return Math.round((Number(n)+Number.EPSILON)*100)/100;}
+export function monthTotals(state){const key=monthKey();const tx=state.transactions.filter(t=>t.date.startsWith(key));return {income:tx.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0),expense:tx.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0)};}
